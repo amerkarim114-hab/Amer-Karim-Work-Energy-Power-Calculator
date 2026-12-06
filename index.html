@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Work, Energy and Power Calculator</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:104px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.out td:first-child{color:var(--dim);width:42%}
+.err{color:#ff8a8a}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Work, Energy and Power Calculator</h1>
+  <p>Work done by forces, kinetic and potential energy, the work-energy theorem, power, efficiency and energy conservation. Built for the Egyptian Thanawiya mechanics course by Amer Karim. g = 9.8 m/s² unless you change it.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Work done by a force</h2>
+    <p class="hint">Force F moving an object distance d at angle θ to the direction of motion.</p>
+    <div class="row">
+      <label>Force F (N)<input id="fF" type="number" value="50" step="any"></label>
+      <label>Distance d (m)<input id="fd" type="number" value="10" step="any"></label>
+      <label>Angle θ (°)<input id="ft" type="number" value="60" step="any"></label>
+      <button id="btnWork">Compute</button>
+    </div>
+    <div class="out" id="outWork"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Fₓ (N)<input id="fx" type="number" value="3" step="any"></label>
+      <label>F_y (N)<input id="fy" type="number" value="4" step="any"></label>
+      <label>Displacement x (m)<input id="dx" type="number" value="4" step="any"></label>
+      <label>Displacement y (m)<input id="dy" type="number" value="3" step="any"></label>
+      <button id="btnComp">Work from components</button>
+    </div>
+    <div class="out" id="outComp"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Kinetic and potential energy</h2>
+    <p class="hint">Kinetic energy ½mv², gravitational potential energy mgh, spring energy ½kx².</p>
+    <div class="row">
+      <label>Mass m (kg)<input id="km" type="number" value="2" step="any"></label>
+      <label>Speed v (m/s)<input id="kv" type="number" value="3" step="any"></label>
+      <button id="btnKE">Kinetic energy</button>
+    </div>
+    <div class="out" id="outKE"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Mass m (kg)<input id="pm" type="number" value="2" step="any"></label>
+      <label>Height h (m)<input id="ph" type="number" value="5" step="any"></label>
+      <label>g (m/s²)<input id="pg" type="number" value="9.8" step="any"></label>
+      <button id="btnPE">Potential energy</button>
+    </div>
+    <div class="out" id="outPE"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Spring constant k (N/m)<input id="sk" type="number" value="200" step="any"></label>
+      <label>Extension x (m)<input id="sx" type="number" value="0.1" step="any"></label>
+      <button id="btnSpring">Spring energy</button>
+    </div>
+    <div class="out" id="outSpring"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Work-energy theorem</h2>
+    <p class="hint">Net work changes the kinetic energy: W = ½mv² − ½mu². Enter a negative net work for friction and braking.</p>
+    <div class="row">
+      <label>Mass m (kg)<input id="wm" type="number" value="2" step="any"></label>
+      <label>Initial speed u (m/s)<input id="wu" type="number" value="0" step="any"></label>
+      <label>Net work W (J)<input id="wnet" type="number" value="100" step="any"></label>
+      <button id="btnWET">Final speed</button>
+    </div>
+    <div class="out" id="outWET"></div>
+  </section>
+
+  <section class="card">
+    <h2>4. Power and efficiency</h2>
+    <p class="hint">P = W/t and P = Fv cos θ. Efficiency is useful output over total input.</p>
+    <div class="row">
+      <label>Work W (J)<input id="pw" type="number" value="250" step="any"></label>
+      <label>Time t (s)<input id="pwt" type="number" value="5" step="any"></label>
+      <button id="btnPower">Average power</button>
+    </div>
+    <div class="out" id="outPower"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Force F (N)<input id="pf" type="number" value="40" step="any"></label>
+      <label>Speed v (m/s)<input id="pfv" type="number" value="5" step="any"></label>
+      <label>Angle θ (°)<input id="pft" type="number" value="0" step="any"></label>
+      <button id="btnPowerF">Power from force</button>
+    </div>
+    <div class="out" id="outPowerF"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Useful output (J)<input id="eo" type="number" value="300" step="any"></label>
+      <label>Total input (J)<input id="ei" type="number" value="400" step="any"></label>
+      <button id="btnEff">Efficiency</button>
+    </div>
+    <div class="out" id="outEff"></div>
+  </section>
+
+  <section class="card">
+    <h2>5. Conservation and friction</h2>
+    <p class="hint">Speed after falling from one height to another, work done against friction on a level floor, and the gravity component along an incline.</p>
+    <div class="row">
+      <label>Start height h₁ (m)<input id="ch1" type="number" value="5" step="any"></label>
+      <label>Start speed v₁ (m/s)<input id="cv1" type="number" value="0" step="any"></label>
+      <label>End height h₂ (m)<input id="ch2" type="number" value="0" step="any"></label>
+      <label>g (m/s²)<input id="cg" type="number" value="9.8" step="any"></label>
+      <button id="btnCons">Speed at h₂</button>
+    </div>
+    <div class="out" id="outCons"></div>
+    <div class="row" style="margin-top:14px">
+      <label>μ<input id="fmu" type="number" value="0.2" step="any"></label>
+      <label>Mass m (kg)<input id="fm" type="number" value="10" step="any"></label>
+      <label>Distance d (m)<input id="fd2" type="number" value="5" step="any"></label>
+      <button id="btnFric">Friction work</button>
+    </div>
+    <div class="out" id="outFric"></div>
+    <div class="row" style="margin-top:14px">
+      <label>Mass m (kg)<input id="im" type="number" value="10" step="any"></label>
+      <label>Incline angle (°)<input id="iang" type="number" value="30" step="any"></label>
+      <button id="btnIncline">Gravity along incline</button>
+    </div>
+    <div class="out" id="outIncline"></div>
+  </section>
+</main>
+<footer>Amer Karim · work, energy and power tool · results rounded to 4 decimals.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+function fmt(v, dp){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var d = (dp === undefined) ? 4 : dp;
+  var p = Math.pow(10, d);
+  var r = Math.round(v * p) / p;
+  if (Object.is(r, -0)) r = 0;
+  return String(r);
+}
+function table(el, pairs){
+  var h = '<table>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  el.innerHTML = h + '</table>';
+}
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function need(el, ids){
+  for (var i = 0; i < ids.length; i++) if (!isFinite(num(ids[i]))) { fail(el, 'Fill every box with a number.'); return false; }
+  return true;
+}
+
+$('btnWork').onclick = function(){
+  if (!need($('outWork'), ['fF','fd','ft'])) return;
+  var W = WorkLib.work(num('fF'), num('fd'), num('ft'));
+  var rows = [
+    ['Work done', fmt(W) + ' J'],
+    ['Type', W > 0 ? 'the force adds energy' : (W < 0 ? 'the force removes energy' : 'the force does no work (perpendicular or zero)')]
+  ];
+  table($('outWork'), rows);
+};
+
+$('btnComp').onclick = function(){
+  if (!need($('outComp'), ['fx','fy','dx','dy'])) return;
+  var W = WorkLib.workComponents(num('fx'), num('fy'), num('dx'), num('dy'));
+  table($('outComp'), [
+    ['Work done', fmt(W) + ' J'],
+    ['Force magnitude', fmt(Math.hypot(num('fx'), num('fy'))) + ' N'],
+    ['Displacement magnitude', fmt(Math.hypot(num('dx'), num('dy'))) + ' m']
+  ]);
+};
+
+$('btnKE').onclick = function(){
+  if (!need($('outKE'), ['km','kv'])) return;
+  var m = num('km'), v = num('kv');
+  table($('outKE'), [
+    ['Kinetic energy', fmt(WorkLib.kineticEnergy(m, v)) + ' J'],
+    ['Momentum', fmt(m * v) + ' kg·m/s']
+  ]);
+};
+
+$('btnPE').onclick = function(){
+  if (!need($('outPE'), ['pm','ph','pg'])) return;
+  table($('outPE'), [
+    ['Potential energy', fmt(WorkLib.gravitationalPE(num('pm'), num('ph'), num('pg'))) + ' J'],
+    ['Work to lift it there', fmt(WorkLib.liftWork(num('pm'), num('ph'), num('pg'))) + ' J']
+  ]);
+};
+
+$('btnSpring').onclick = function(){
+  if (!need($('outSpring'), ['sk','sx'])) return;
+  var k = num('sk'), x = num('sx');
+  table($('outSpring'), [
+    ['Elastic potential energy', fmt(WorkLib.springPE(k, x)) + ' J'],
+    ['Force in the spring', fmt(k * Math.abs(x)) + ' N']
+  ]);
+};
+
+$('btnWET').onclick = function(){
+  if (!need($('outWET'), ['wm','wu','wnet'])) return;
+  var m = num('wm'), u = num('wu'), W = num('wnet');
+  var r = WorkLib.finalSpeedFromWork(m, u, W);
+  if (!r.ok) { fail($('outWET'), r.reason); return; }
+  var ke0 = WorkLib.kineticEnergy(m, u), ke1 = WorkLib.kineticEnergy(m, r.v);
+  table($('outWET'), [
+    ['Initial kinetic energy', fmt(ke0) + ' J'],
+    ['Final kinetic energy', fmt(ke1) + ' J'],
+    ['Change in kinetic energy', fmt(ke1 - ke0) + ' J'],
+    ['Final speed', fmt(r.v) + ' m/s']
+  ]);
+};
+
+$('btnPower').onclick = function(){
+  if (!need($('outPower'), ['pw','pwt'])) return;
+  var r = WorkLib.powerFromWork(num('pw'), num('pwt'));
+  if (!r.ok) { fail($('outPower'), r.reason); return; }
+  table($('outPower'), [['Average power', fmt(r.P) + ' W']]);
+};
+
+$('btnPowerF').onclick = function(){
+  if (!need($('outPowerF'), ['pf','pfv','pft'])) return;
+  var P = WorkLib.powerFromForce(num('pf'), num('pfv'), num('pft'));
+  table($('outPowerF'), [['Power delivered', fmt(P) + ' W']]);
+};
+
+$('btnEff').onclick = function(){
+  if (!need($('outEff'), ['eo','ei'])) return;
+  var r = WorkLib.efficiency(num('eo'), num('ei'));
+  if (!r.ok) { fail($('outEff'), r.reason); return; }
+  table($('outEff'), [
+    ['Efficiency', fmt(r.percent, 2) + ' %'],
+    ['Energy lost', fmt(num('ei') - num('eo')) + ' J']
+  ]);
+};
+
+$('btnCons').onclick = function(){
+  if (!need($('outCons'), ['ch1','cv1','ch2','cg'])) return;
+  var r = WorkLib.energyConservationSpeed(num('ch1'), num('cv1'), num('ch2'), num('cg'));
+  if (!r.ok) { fail($('outCons'), r.reason); return; }
+  table($('outCons'), [
+    ['Speed at h₂', fmt(r.v) + ' m/s'],
+    ['Energy check', 'mgh₁ + ½mv₁² = mgh₂ + ½mv₂²']
+  ]);
+};
+
+$('btnFric').onclick = function(){
+  if (!need($('outFric'), ['fmu','fm','fd2'])) return;
+  var W = WorkLib.frictionWork(num('fmu'), num('fm'), num('fd2'));
+  table($('outFric'), [
+    ['Work done by friction', fmt(W) + ' J'],
+    ['Friction force', fmt(Math.abs(num('fmu') * num('fm') * WorkLib.G)) + ' N']
+  ]);
+};
+
+$('btnIncline').onclick = function(){
+  if (!need($('outIncline'), ['im','iang'])) return;
+  var F = WorkLib.inclineComponent(num('im'), num('iang'));
+  table($('outIncline'), [
+    ['Component of weight along the slope', fmt(F) + ' N'],
+    ['Normal force', fmt(num('im') * WorkLib.G * Math.cos(num('iang') * Math.PI / 180)) + ' N']
+  ]);
+};
+</script>
+</body>
+</html>
